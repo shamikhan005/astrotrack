@@ -258,7 +258,8 @@ export function nightGuide(site: Site, now: number) {
         millisecond: 0,
       });
       if (noon.toMillis() > candidate) noon = noon.minus({ days: 1 });
-      for (let i = 0; i < 10 && !next; i++) {
+      // High-latitude targets can stay below the threshold for weeks.
+      while (noon.toMillis() < b.end + 370 * day && !next) {
         const end = noon.plus({ days: 1 });
         next = forNight(
           site,

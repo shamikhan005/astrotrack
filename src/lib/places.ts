@@ -69,7 +69,7 @@ export function readSite(value: unknown, trustZone = true): Site | null {
   } catch {
     timezone = lookup(latitude, longitude);
   }
-  const label = [p.city, p.name].find(
+  const label = [p.name, p.city].find(
     (x) => typeof x === "string" && x && x !== "Default",
   );
   return {
