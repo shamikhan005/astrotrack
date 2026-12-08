@@ -13,12 +13,27 @@
 }
 body {
   margin: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
   background: var(--bg);
   color: var(--text);
   font:
     15px/1.55 var(--sans),
     system-ui,
     sans-serif;
+}
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(500px, 49vw, 780px);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, transparent 45%, var(--bg) 100%),
+    linear-gradient(105deg, #101418e6 4%, #101418a8 52%, #10141878),
+    url("/milky-way.webp") center 63% / cover no-repeat;
 }
 button,
 input {
@@ -150,8 +165,7 @@ nav button[aria-current] {
   letter-spacing: 1.6px;
   text-transform: uppercase;
 }
-.date-line,
-.warm {
+.date-line {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -180,6 +194,14 @@ h1 {
   color: #aeb9bd;
   font-size: 13px;
 }
+.guide-intro {
+  max-width: 58ch;
+  margin: 0 0 13px;
+  color: #d4dcdf;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
 .location-line svg {
   color: #85999b;
 }
@@ -205,11 +227,6 @@ h1 {
 }
 .warm {
   color: var(--gold);
-}
-.mini-line {
-  height: 1px;
-  width: 20px;
-  background: var(--gold);
 }
 .feature h2 {
   font:

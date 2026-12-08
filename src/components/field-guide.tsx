@@ -215,6 +215,10 @@ export default function FieldGuide({ initialTime }: { initialTime: number }) {
               {dateTitle}
             </div>
             <h1>{tab === "Tonight" ? "Tonight’s sky" : "Upcoming events"}</h1>
+            <p className="guide-intro">
+              Find when to see the Moon, planets and meteors. Check clouds and
+              save viewing times to your calendar.
+            </p>
             <p className="location-line">
               <MapPin size={15} />
               {preview ? "Preview from " : ""}
@@ -242,7 +246,6 @@ export default function FieldGuide({ initialTime }: { initialTime: number }) {
               <section className="feature">
                 <div className="feature-text">
                   <div className="eyebrow warm">
-                    <span className="mini-line" />
                     {nextNight
                       ? "Next observing night"
                       : "Featured viewing window"}
@@ -413,6 +416,9 @@ export default function FieldGuide({ initialTime }: { initialTime: number }) {
           <span>
             <Orbit size={15} /> AstroTrack
           </span>
+          <a href="https://www.eso.org/public/images/eso0932a/">
+            Sky photo: ESO/S. Brunier
+          </a>
           <span>
             <Eye size={14} /> All observing times in{" "}
             {site.timezone.replaceAll("_", " ")}
